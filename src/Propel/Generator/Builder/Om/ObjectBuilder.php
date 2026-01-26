@@ -2757,7 +2757,7 @@ abstract class " . $this->getUnqualifiedClassName() . $parentClass . ' implement
             \$this->$cloConverted = null;";
                 } elseif ($col->isPhpObjectType()) {
                     $script .= "
-            \$this->$clo = (null !== \$col) ? new " . $col->getPhpType() . '($col) : null;';
+            \$this->$clo = (null !== \$col) ? new " . $col->getPhpCastType() . '($col) : null;';
                 } else {
                     $script .= "
             \$this->$clo = \$col;";
@@ -3943,7 +3943,7 @@ abstract class " . $this->getUnqualifiedClassName() . $parentClass . ' implement
         $pkeys = $this->getTable()->getPrimaryKey();
         $col = $pkeys[0];
         $clo = $col->getLowercasedName();
-        $ctype = $col->getPhpType();
+        $ctype = $col->getPhpCastType();
 
         $script .= "
     /**
@@ -6791,7 +6791,7 @@ abstract class " . $this->getUnqualifiedClassName() . $parentClass . ' implement
      * @param ConnectionInterface \$con";
         if ($reloadOnUpdate || $reloadOnInsert) {
             $script .= "
-     * @param boolean \$skipReload Whether to skip the reload for this object from database.";
+     * @param bool \$skipReload Whether to skip the reload for this object from database.";
         }
         $script .= "
      * @return int The number of rows affected by this insert/update and any referring fk objects' save() operations.
