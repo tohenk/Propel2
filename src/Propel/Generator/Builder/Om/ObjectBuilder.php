@@ -3790,7 +3790,7 @@ abstract class " . $this->getUnqualifiedClassName() . $parentClass . ' implement
                 $name = '$this->a' . $this->getFKPhpNameAffix($foreignKey);
                 $script .= "
         //relation {$foreignKey->getName()} to table {$foreignKey->getForeignTableName()}
-        if ($name && \$hash = spl_object_hash($name)) {
+        if ($name && \$hash = spl_object_id($name)) {
             \$primaryKeyFKs[] = \$hash;
         } else {
             \$validPrimaryKeyFKs = false;
@@ -3806,7 +3806,7 @@ abstract class " . $this->getUnqualifiedClassName() . $parentClass . ' implement
             return crc32(json_encode(\$primaryKeyFKs, JSON_UNESCAPED_UNICODE));
         }
 
-        return spl_object_hash(\$this);
+        return spl_object_id(\$this);
     }
         ";
     }

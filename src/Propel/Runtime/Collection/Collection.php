@@ -700,6 +700,6 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable, Serializa
      */
     public function hashCode(): string
     {
-        return spl_object_hash($this);
+        return spl_object_id($this);
     }
 }
